@@ -76,7 +76,7 @@
 <div class="lez" id="lezione2"><div class="lez-in">
   <div class="lez-n">Lezione 2</div>
   <h2>I dati e il primo classificatore: k-NN</h2>
-  <div class="lez-sub">libro pp. 204, 216–222 · notebook: <a href="notebooks/lezione02-dati-e-knn.ipynb">lezione02-dati-e-knn.ipynb</a> · <a href="notebooks/lezione02-dati-e-knn-soluzioni.ipynb">soluzioni</a> · per iniziare: <a href="notebooks/pandas-tutorial.ipynb">pandas-tutorial.ipynb</a> · <a href="notebooks/pandas-tutorial-soluzioni.ipynb">soluzioni</a></div>
+  <div class="lez-sub">libro pp. 204, 216–222 · notebook: <a href="notebooks/lezione02-dati-e-knn.ipynb">lezione02-dati-e-knn.ipynb</a> · <a href="notebooks/lezione02-dati-e-knn-soluzioni.ipynb">soluzioni</a> · dati: <a href="notebooks/iris.csv" download>iris.csv</a> · per iniziare: <a href="notebooks/pandas-tutorial.ipynb">pandas-tutorial.ipynb</a> · <a href="notebooks/pandas-tutorial-soluzioni.ipynb">soluzioni</a></div>
 </div></div>
 
 <section id="dati">
@@ -139,16 +139,20 @@
   </div>
 
   <div class="code-caption">esplorare Iris con Pandas</div>
-<pre class="code"><span class="k">from</span> sklearn.datasets <span class="k">import</span> load_iris
+<pre class="code"><span class="k">import</span> pandas <span class="k">as</span> pd
 
-iris = load_iris(as_frame=<span class="k">True</span>)
-df = iris.frame                                  <span class="c"># un DataFrame: 150 righe, un fiore per riga</span>
-df[<span class="s">"specie"</span>] = df[<span class="s">"target"</span>].map(dict(enumerate(iris.target_names)))
+df = pd.read_csv(<span class="s">"iris.csv"</span>)      <span class="c"># un DataFrame: 150 righe, un fiore per riga</span>
+df = df.rename(columns={          <span class="c"># nomi delle colonne più corti</span>
+    <span class="s">"sepal length (cm)"</span>: <span class="s">"sepal_length"</span>, <span class="s">"sepal width (cm)"</span>: <span class="s">"sepal_width"</span>,
+    <span class="s">"petal length (cm)"</span>: <span class="s">"petal_length"</span>, <span class="s">"petal width (cm)"</span>: <span class="s">"petal_width"</span>,
+    <span class="s">"target_names"</span>: <span class="s">"specie"</span>})
+df = df.drop(columns=<span class="s">"target"</span>)    <span class="c"># la specie come numero: non serve</span>
 
-df.info()                                        <span class="c"># colonne, tipi, valori mancanti</span>
-df.head()                                        <span class="c"># le prime 5 righe</span>
-df[df[<span class="s">"petal length (cm)"</span>] &gt; <span class="n">6</span>]               <span class="c"># filtro: i fiori con petali lunghi</span>
-df.groupby(<span class="s">"specie"</span>).mean(numeric_only=<span class="k">True</span>)    <span class="c"># il fiore "medio" di ogni specie</span></pre>
+df.info()                         <span class="c"># colonne, tipi, valori mancanti</span>
+df.head()                         <span class="c"># le prime 5 righe</span>
+maschera = df[<span class="s">"petal_length"</span>] &gt; <span class="n">6</span> <span class="c"># True/False per ogni fiore</span>
+df[maschera]                      <span class="c"># filtro: i fiori con petali lunghi</span>
+df.groupby(<span class="s">"specie"</span>).mean()       <span class="c"># il fiore "medio" di ogni specie</span></pre>
   <div class="out-block">            sepal length  sepal width  petal length  petal width
 setosa             5.006        3.428         1.462        0.246
 versicolor         5.936        2.770         4.260        1.326
