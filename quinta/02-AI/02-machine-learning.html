@@ -191,22 +191,24 @@ virginica          6.588        2.974         5.552        2.026</div>
   <div class="code-caption">i 5 vicini del fiore 0</div>
 <pre class="code"><span class="k">import</span> numpy <span class="k">as</span> np
 
+colonne = [<span class="s">"sepal_length"</span>, <span class="s">"sepal_width"</span>, <span class="s">"petal_length"</span>, <span class="s">"petal_width"</span>]
+X = np.array(df[colonne])                      <span class="c"># 150 fiori × 4 misure</span>
+
 dist = np.linalg.norm(X - X[<span class="n">0</span>], axis=<span class="n">1</span>)   <span class="c"># distanza del fiore 0 da tutti i 150</span>
-vicini = np.argsort(dist)[<span class="n">1</span>:<span class="n">6</span>]             <span class="c"># ordino e salto il primo (è il fiore stesso)</span>
-print(vicini, df[<span class="s">"target"</span>].iloc[vicini].tolist())</pre>
-  <div class="out-block">[17  4 39 28 27] [0, 0, 0, 0, 0]</div>
+vicini = np.argsort(dist)[<span class="n">1</span>:<span class="n">6</span>]             <span class="c"># posizioni dei più vicini, salto il fiore stesso</span>
+print(vicini, df[<span class="s">"specie"</span>].iloc[vicini].tolist())</pre>
+  <div class="out-block">[17  4 39 28 27] ['setosa', 'setosa', 'setosa', 'setosa', 'setosa']</div>
 
   <div class="teacher-note"><strong>Da notare</strong>Per trovare i vicini non abbiamo mai usato la specie, eppure i vicini di una setosa sono tutti setose. Gli "errori" capitano solo dove versicolor e virginica si sovrappongono: prova a cliccare un fiore al confine tra le due nuvole.</div>
 
   <h3>Il primo classificatore: k-NN</h3>
-  <p>Se i vicini di un fiore sono quasi tutti della stessa specie, possiamo usarli per <strong>indovinare</strong> la specie di un fiore nuovo: si cercano i suoi <em>k</em> vicini più prossimi e si sceglie la specie <strong>più frequente</strong> tra loro. Questo algoritmo si chiama <strong>k-NN</strong> (<em>k-nearest neighbors</em>, "i k vicini più prossimi") ed è un algoritmo di apprendimento <strong>supervisionato</strong>: usa le etichette dei fiori già noti. Nel grafico qui sopra, sotto ai vicini compare la specie prevista.</p>
+  <p>Se i vicini di un fiore sono quasi tutti della stessa specie, possiamo usarli per <strong>indovinare</strong> la specie di un fiore nuovo: si cercano i suoi <em>k</em> vicini più prossimi e si sceglie la specie <strong>più frequente</strong> tra loro. Questo algoritmo si chiama <strong>k-NN</strong> (<em>k-nearest neighbors</em>, "i k vicini più prossimi"). Si dice che è un algoritmo di apprendimento <strong>supervisionato</strong>, perché impara da esempi di cui conosce la risposta giusta (la specie); nella prossima lezione vedremo che esistono anche altri modi di imparare. Nel grafico qui sopra, sotto ai vicini compare la specie prevista.</p>
   <div class="code-caption">k-NN con il voto di maggioranza</div>
-<pre class="code"><span class="k">from</span> collections <span class="k">import</span> Counter
-
-<span class="k">def</span> knn(nuovo_fiore, k):
+<pre class="code"><span class="k">def</span> knn(nuovo_fiore, k):
     dist = np.linalg.norm(X - nuovo_fiore, axis=<span class="n">1</span>)
-    vicini = np.argsort(dist)[:k]
-    <span class="k">return</span> Counter(df[<span class="s">"specie"</span>].iloc[vicini]).most_common(<span class="n">1</span>)[<span class="n">0</span>][<span class="n">0</span>]
+    vicini = np.argsort(dist)[:k]                    <span class="c"># i k più vicini</span>
+    voti = df[<span class="s">"specie"</span>].iloc[vicini].value_counts()   <span class="c"># le loro specie, contate</span>
+    <span class="k">return</span> voti.idxmax()                             <span class="c"># la più votata</span>
 
 nuovo = np.array([<span class="n">6.0</span>, <span class="n">2.8</span>, <span class="n">4.9</span>, <span class="n">1.6</span>])        <span class="c"># un fiore al confine</span>
 print(knn(nuovo, k=<span class="n">1</span>), knn(nuovo, k=<span class="n">15</span>))</pre>
