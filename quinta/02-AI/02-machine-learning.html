@@ -278,30 +278,10 @@ train, test = ordine[:<span class="n">120</span>], ordine[<span class="n">120</s
       <tr><td>per rinforzo</td><td>si impara per tentativi ed errori, con premi e penalità</td><td>giochi, robot; AlphaGo ha giocato milioni di partite contro se stesso</td></tr>
     </tbody>
   </table></div>
-  <h3>Attività · Addestra tu una macchina <span class="badge extra">Materiale extra</span></h3>
-  <p>Con <a href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noopener">Teachable Machine</a> si addestra un classificatore di immagini senza scrivere codice. È apprendimento <strong>supervisionato</strong>: voi date gli esempi con l'etichetta, la macchina impara a distinguerli.</p>
-  <div class="panel">
-    <p class="mt0"><strong>Scegliete una coppia di classi:</strong> cane / gatto · leone / leone albino · casa / condominio.</p>
-    <ol class="m0">
-      <li>Cercate in rete circa <strong>20 immagini per classe</strong> e salvatele in due cartelle. Tenete da parte <strong>altre 5 immagini per classe</strong>: la macchina non le vedrà durante l'addestramento, sono il vostro <strong>test set</strong>.</li>
-      <li>Su Teachable Machine scegliete <em>Progetto immagine</em>, date un nome alle due classi e caricate le immagini.</li>
-      <li>Premete <em>Addestra modello</em>.</li>
-      <li>Provate il modello con le immagini che avevate tenuto da parte: quante ne indovina?</li>
-      <li>Mettetelo in difficoltà: un disegno di un gatto, un cucciolo, un leone fotografato in bianco e nero o al tramonto, una villetta a schiera, un grattacielo…</li>
-    </ol>
-  </div>
-  <div class="flip-card tall" onclick="this.classList.toggle('flipped')">
-    <div class="flip-inner">
-      <div class="flip-face"><span class="tag">PROVA A RISPONDERE</span><p style="margin:.7em 0 0">Dove ha sbagliato il vostro modello? Secondo voi, che cosa ha imparato davvero a guardare? Quali immagini aggiungereste per migliorarlo?</p></div>
-      <div class="flip-face back"><p class="m0">La macchina impara <strong>solo da quello che le mostriamo</strong>. Per distinguere un leone da un leone albino può bastarle il colore: una foto in bianco e nero la manda in crisi. Se tutti i gatti erano sul divano e tutti i cani sul prato, può aver imparato lo sfondo invece dell'animale. E tra casa e condominio il confine è sfumato anche per noi: se gli esempi sono incerti, anche il modello lo sarà. <strong>La qualità dei dati conta quanto l'algoritmo.</strong></p></div>
-    </div>
-  </div>
-  <p class="hint">Le immagini restano nel vostro browser: non vengono caricate da nessuna parte, a meno che non salviate il progetto su Google Drive.</p>
-
   <div class="flip-card" onclick="this.classList.toggle('flipped')">
     <div class="flip-inner">
-      <div class="flip-face"><span class="tag">PROVA A RISPONDERE</span><p style="margin:.7em 0 0">Il k-NN è supervisionato. Ma durante l'"addestramento" impara qualcosa?</p></div>
-      <div class="flip-face back"><p class="m0">In realtà no: si limita a tenere in memoria tutti i fiori del training set e a consultarli ogni volta. Oggi vediamo un modello che invece <strong>impara dei parametri</strong>, e poi può dimenticare i dati.</p></div>
+      <div class="flip-face"><span class="tag">PROVA A RISPONDERE</span><p style="margin:.7em 0 0">Il k-NN è supervisionato: impara dagli esempi di cui conosce la specie. Ma come li usa? Costruisce un modello, oppure fa qualcos'altro?</p></div>
+      <div class="flip-face back"><p class="m0">Non costruisce un modello: tiene in memoria tutti i fiori del training set e li consulta ogni volta che deve rispondere. Oggi vediamo un modello che invece <strong>impara dei parametri</strong>: una volta trovati, i dati non servono più.</p></div>
     </div>
   </div>
 </section>
@@ -309,26 +289,39 @@ train, test = ordine[:<span class="n">120</span>], ordine[<span class="n">120</s
 <section id="regressione" class="alt"><div class="inner">
   <div class="kicker"><span class="num">6</span>La regressione lineare<span class="badge onbook">Sul libro · pp. 231–232</span><span class="badge extra">Materiale extra · notebook lezione 3</span></div>
   <h2>La retta che sbaglia di meno</h2>
-  <p>Vogliamo prevedere la <strong>larghezza del petalo</strong> di un fiore conoscendone la <strong>lunghezza</strong>, con una retta <code>ŷ = m·x + q</code>. Imparare significa trovare i <strong>parametri</strong> m e q migliori.</p>
-  <p>Per ogni fiore lo <strong>scarto</strong> è la differenza tra il valore vero e quello previsto (i segmenti rossi nel grafico). La misura dell'errore è la media dei quadrati degli scarti, l'<strong>errore quadratico medio</strong>:</p>
+  <p>Nel grafico qui sotto ogni punto è un fiore: in orizzontale c'è la <strong>lunghezza</strong> del petalo, in verticale la <strong>larghezza</strong>. I punti stanno quasi allineati: più il petalo è lungo, più è largo. Allora possiamo usare una <strong>retta</strong> per <strong>prevedere</strong> la larghezza di un petalo conoscendo solo la sua lunghezza.</p>
+
+  <h3>La retta e i suoi parametri</h3>
+  <p>È la retta che conoscete dalla matematica, <code>y = m·x + q</code>:</p>
+  <ul class="bullets">
+    <li><strong>x</strong> è la lunghezza del petalo, cioè quello che conosciamo;</li>
+    <li><strong>m</strong> è la <strong>pendenza</strong>: di quanto aumenta la larghezza per ogni centimetro di lunghezza in più;</li>
+    <li><strong>q</strong> è l'<strong>intercetta</strong>: il punto in cui la retta taglia l'asse verticale.</li>
+  </ul>
+  <p>Il valore calcolato con la retta è una <strong>previsione</strong>: lo scriviamo <strong>ŷ</strong> (si legge «y cappello») per distinguerlo dal valore vero <strong>y</strong>.</p>
+  <div class="panel"><p class="m0"><strong>Esempio.</strong><br>Con m = 0,4 e q = −0,4, per un petalo lungo 5 cm la retta prevede una larghezza<br>ŷ = 0,4 · 5 − 0,4 = <strong>1,6 cm</strong>.</p></div>
+  <p>Per questo modello, <strong>imparare</strong> significa trovare i due numeri m e q che danno la retta migliore. Sono i <strong>parametri</strong> del modello.</p>
+
+  <h3>Quanto sbaglia una retta?</h3>
+  <p>Per ogni fiore confrontiamo il valore vero con la previsione: la differenza <code>y − ŷ</code> è lo <strong>scarto</strong>. Nel grafico gli scarti sono i segmenti rossi verticali tra ogni punto e la retta. Per esempio, se un fiore ha larghezza vera 1,8 cm e la retta prevede 1,6 cm, lo scarto è 0,2 cm.</p>
+  <p>Per avere un solo numero che dica quanto sbaglia la retta su <strong>tutti</strong> i fiori, facciamo la media dei quadrati degli scarti: è l'<strong>errore quadratico medio</strong> (MSE, dall'inglese <em>mean squared error</em>).</p>
   <div class="formula-big">MSE(m, q) = <span class="frac"><span class="num">1</span><span class="den">n</span></span> <span class="sigma">Σ<span class="lim-top">n</span><span class="lim-bot">i=1</span></span> ( y<sub>i</sub> − (m x<sub>i</sub> + q) )<sup>2</sup></div>
-  <p>Il <strong>metodo dei minimi quadrati</strong> (p. 231) sceglie la retta con l'MSE più piccolo. Prova prima a cercarla tu, con i cursori.</p>
+  <p>Perché i quadrati? Gli scarti possono essere positivi (punto sopra la retta) o negativi (punto sotto): sommandoli si cancellerebbero a vicenda. Elevandoli al quadrato diventano tutti positivi, e gli errori grandi pesano di più. <strong>Più l'MSE è piccolo, migliore è la retta.</strong></p>
+
+  <h3>Prova tu</h3>
+  <p>Muovi i cursori m e q e cerca di far scendere l'MSE il più possibile. Poi premi <strong>retta migliore</strong>: è la retta con l'MSE più piccolo possibile, che si calcola con una formula esatta, il <strong>metodo dei minimi quadrati</strong>.</p>
   <div class="panel">
     <div class="ctrl-row">
       <span>m</span><input type="range" id="rgM" min="-0.2" max="1" step="0.01" value="0.2"><span id="rgMV"></span>
       <span>q</span><input type="range" id="rgQ" min="-1.5" max="1.5" step="0.01" value="0.5"><span id="rgQV"></span>
-    </div>
-    <div class="ctrl-row">
-      <span>metodo del gradiente (sezione 7):</span>
-      <span>passo η</span><input type="range" id="rgEta" min="0.002" max="0.07" step="0.002" value="0.02"><span id="rgEtaV"></span>
-      <button id="rgStep">un passo</button><button id="rgRun" class="secondary">100 passi</button><button id="rgBest" class="secondary">minimi quadrati</button>
+      <button id="rgBest" class="secondary">retta migliore</button>
     </div>
     <canvas class="ai-canvas" id="regCanvas" width="560" height="420"></canvas>
     <div class="readout" id="rgInfo"></div>
   </div>
   <div class="code-caption">l'errore quadratico medio e la retta dei minimi quadrati</div>
-<pre class="code">x = iris.data[:, <span class="n">2</span>]          <span class="c"># lunghezza del petalo</span>
-y = iris.data[:, <span class="n">3</span>]          <span class="c"># larghezza del petalo</span>
+<pre class="code">x = df[<span class="s">"petal_length"</span>]     <span class="c"># lunghezza del petalo: quello che conosciamo</span>
+y = df[<span class="s">"petal_width"</span>]      <span class="c"># larghezza del petalo: quello che vogliamo prevedere</span>
 
 <span class="k">def</span> mse(m, q):
     <span class="k">return</span> np.mean((y - (m * x + q)) ** <span class="n">2</span>)
@@ -336,7 +329,6 @@ y = iris.data[:, <span class="n">3</span>]          <span class="c"># larghezza 
 m, q = np.polyfit(x, y, <span class="n">1</span>)    <span class="c"># minimi quadrati: formula esatta</span>
 print(m, q, mse(m, q))</pre>
   <div class="out-block">0.4158 -0.3631 0.0421</div>
-  <div class="teacher-note"><strong>Per esercitarti</strong>Il programma "Fish market" usa la regressione lineare per prevedere il peso di un pesce dalle sue misure: provalo su Colab.</div>
 </div></section>
 
 <section id="gradiente">
@@ -361,7 +353,15 @@ print(m, q, mse(m, q))</pre>
   <h3>E con la retta?</h3>
   <p>I parametri sono due, m e q, e si calcolano due derivate. A ogni passo:</p>
   <div class="formula-big">m ← m − η · <span class="frac"><span class="num">∂MSE</span><span class="den">∂m</span></span>   q ← q − η · <span class="frac"><span class="num">∂MSE</span><span class="den">∂q</span></span></div>
-  <p>Torna al grafico della sezione 6, metti una retta qualsiasi e premi <strong>un passo</strong> più volte, poi <strong>100 passi</strong>: la retta si sposta da sola verso quella dei minimi quadrati. Prova poi un passo η molto grande.</p>
+  <p>Nel grafico qui sotto si parte da una retta orizzontale (m = 0, q = 0). Premi <strong>un passo</strong> più volte, poi <strong>100 passi</strong>: la retta si sposta da sola verso quella migliore, e l'MSE scende. Prova poi con un passo η molto grande.</p>
+  <div class="panel">
+    <div class="ctrl-row">
+      <span>passo η</span><input type="range" id="rg2Eta" min="0.002" max="0.07" step="0.002" value="0.02"><span id="rg2EtaV"></span>
+      <button id="rg2Step">un passo</button><button id="rg2Run" class="secondary">100 passi</button><button id="rg2Reset" class="secondary">ricomincia</button>
+    </div>
+    <canvas class="ai-canvas" id="reg2Canvas" width="560" height="420"></canvas>
+    <div class="readout" id="rg2Info"></div>
+  </div>
   <div class="code-caption">il metodo del gradiente per la retta</div>
 <pre class="code"><span class="k">def</span> passo(m, q, eta):
     scarti = y - (m * x + q)
@@ -374,7 +374,7 @@ m, q = <span class="n">0.0</span>, <span class="n">0.0</span>
     m, q = passo(m, q, eta=<span class="n">0.02</span>)
 print(m, q, mse(m, q))</pre>
   <div class="out-block">0.4158 -0.3631 0.0421</div>
-  <div class="teacher-note"><strong>Perché è importante</strong>Le reti neurali, che studieremo più avanti, hanno migliaia o milioni di parametri invece di due, ma imparano con lo <b>stesso</b> metodo: la retropropagazione dell'errore (p. 204) è il metodo del gradiente applicato a tutta la rete.</div>
+  <div class="teacher-note"><strong>Perché è importante</strong>Le reti neurali, che studieremo più avanti, hanno migliaia o milioni di parametri invece di due, ma imparano con lo <b>stesso</b> metodo: la retropropagazione dell'errore è il metodo del gradiente applicato a tutta la rete.</div>
 </section>
 
 <section id="iperparametri" class="alt"><div class="inner">
@@ -567,6 +567,16 @@ print(pca.explained_variance_ratio_)        <span class="c"># quanta informazion
     <div class="panel m0"><h3 class="mt0">Il coseno</h3><p class="m0">La somiglianza si misura con l'angolo tra vettori, non con la loro lunghezza.</p></div>
     <div class="panel m0"><h3 class="mt0">Le direzioni</h3><p class="m0">Le differenze tra vettori sono frecce con un significato: si possono sommare e ci si può proiettare sopra.</p></div>
   </div>
+  <h3>Il filo che collega le tre lezioni</h3>
+  <p>Le tre lezioni sembrano parlare di cose diverse, ma servono tutte a capire come un computer può lavorare con il <strong>significato delle parole</strong>.</p>
+  <div class="table-scroll"><table class="formula-table plain l" style="min-width:640px">
+    <thead><tr><th>Lezione</th><th>L'idea</th><th>Con le parole</th></tr></thead>
+    <tbody>
+      <tr><td><b>k-NN</b><br>(lezione 2)</td><td>i dati sono punti; <b>vicino vuol dire simile</b></td><td>ogni parola è un vettore e le parole con significato simile sono vicine; cercare le parole simili a una parola data significa cercarne i vicini</td></tr>
+      <tr><td><b>regressione</b><br>(lezione 3)</td><td><b>imparare vuol dire ridurre l'errore</b>, aggiustando i parametri un passo alla volta</td><td>i vettori delle parole non li scrive nessuno a mano: un modello li impara leggendo moltissimi testi e correggendo i suoi parametri per sbagliare sempre meno</td></tr>
+      <tr><td><b>coseno e direzioni</b><br>(lezione 4)</td><td>la somiglianza si misura con l'angolo; <b>le direzioni hanno un significato</b></td><td><em>re − uomo + donna</em> porta vicino a <em>regina</em>; le direzioni possono rivelare stereotipi nascosti nei testi</td></tr>
+    </tbody>
+  </table></div>
   <h3>Le nostre ipotesi</h3>
   <p>Come fa un modello linguistico a "sapere" che <em>gatto</em> e <em>cane</em> sono parole vicine, mentre <em>gatto</em> e <em>democrazia</em> no? Nessuno gli ha dato caratteristiche come "animale" o "domestico". Scrivete le vostre ipotesi: le verificheremo più avanti.</p>
 </section>
@@ -839,32 +849,32 @@ const IRIS=[[5.1,3.5,1.4,0.2,0,-2.684,0.319],[4.9,3.0,1.4,0.2,0,-2.714,-0.177],[
     legend(document.createElement('div'));
   })();
 
-  // ---------- 6. regressione lineare ----------
-  (function(){
-    const cv = document.getElementById('regCanvas'), ctx = cv.getContext('2d'), info = document.getElementById('rgInfo');
-    const mIn = document.getElementById('rgM'), qIn = document.getElementById('rgQ'), eIn = document.getElementById('rgEta');
+  // ---------- 6. regressione lineare (e 7. gradiente sulla retta) ----------
+  function regWidget(o){
+    const $ = id => id ? document.getElementById(id) : null;
+    const cv = $(o.canvas), ctx = cv.getContext('2d'), info = $(o.info);
+    const mIn = $(o.m), qIn = $(o.q), eIn = $(o.eta);
     const xs = X.map(r => r[2]), ys = X.map(r => r[3]), n = xs.length;
     const xr = [0.5, 7.3], yr = [-0.6, 2.9];
-    let m = +mIn.value, q = +qIn.value, passi = 0;
+    let m = o.m0, q = o.q0, passi = 0;
     const mse = (m, q) => xs.reduce((s, x, i) => s + (ys[i] - (m * x + q)) ** 2, 0) / n;
     const mx = xs.reduce((a, b) => a + b) / n, my = ys.reduce((a, b) => a + b) / n;
     const mBest = xs.reduce((s, x, i) => s + (x - mx) * (ys[i] - my), 0) / xs.reduce((s, x) => s + (x - mx) ** 2, 0), qBest = my - mBest * mx;
     function draw(){
-      mIn.value = m; qIn.value = q;
-      document.getElementById('rgMV').textContent = fmt(m, 3); document.getElementById('rgQV').textContent = fmt(q, 3);
-      document.getElementById('rgEtaV').textContent = fmt(+eIn.value, 3);
+      if (mIn){ mIn.value = m; qIn.value = q; $(o.m + 'V').textContent = fmt(m, 3); $(o.q + 'V').textContent = fmt(q, 3); }
+      if (eIn) $(o.eta + 'V').textContent = fmt(+eIn.value, 3);
       const [sx, sy] = axes(ctx, cv.width, cv.height, 50, xr, yr, 'lunghezza del petalo (cm)', 'larghezza del petalo (cm)');
       ctx.strokeStyle = RED; ctx.globalAlpha = .35; ctx.lineWidth = 1;
-      xs.forEach((x, i) => { ctx.beginPath(); ctx.moveTo(sx(x), sy(ys[i])); ctx.lineTo(sx(x), sy(m * x + q)); ctx.stroke(); });
+      if (isFinite(m) && Math.abs(m) < 1e6) xs.forEach((x, i) => { ctx.beginPath(); ctx.moveTo(sx(x), sy(ys[i])); ctx.lineTo(sx(x), sy(m * x + q)); ctx.stroke(); });
       ctx.globalAlpha = .75;
       xs.forEach((x, i) => { ctx.fillStyle = COL[Y[i]]; ctx.beginPath(); ctx.arc(sx(x), sy(ys[i]), 4, 0, 2 * Math.PI); ctx.fill(); });
       ctx.globalAlpha = 1;
       ctx.save(); ctx.beginPath(); ctx.rect(50, 0, cv.width - 75, cv.height - 50); ctx.clip();
-      ctx.strokeStyle = INK; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(sx(xr[0]), sy(m * xr[0] + q)); ctx.lineTo(sx(xr[1]), sy(m * xr[1] + q)); ctx.stroke();
+      if (isFinite(m) && Math.abs(m) < 1e6){ ctx.strokeStyle = INK; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(sx(xr[0]), sy(m * xr[0] + q)); ctx.lineTo(sx(xr[1]), sy(m * xr[1] + q)); ctx.stroke(); }
       ctx.restore();
       const e = mse(m, q), best = mse(mBest, qBest);
       info.innerHTML = `<span>ŷ = ${fmt(m, 3)}·x ${q < 0 ? '−' : '+'} ${fmt(Math.abs(q), 3)}</span><span>MSE = <b>${isFinite(e) ? fmt(e, 4) : '∞'}</b></span><span>minimo possibile: ${fmt(best, 4)}</span>` +
-        (passi ? `<span>passi del gradiente: ${passi}</span>` : '') + (Math.abs(m) > 50 || !isFinite(e) ? '<span style="color:var(--red)">il metodo diverge: passo troppo lungo!</span>' : '');
+        (eIn ? `<span>passi: ${passi}</span>` : '') + (Math.abs(m) > 50 || !isFinite(e) ? '<span style="color:var(--red)">il metodo diverge: passo troppo lungo!</span>' : '');
     }
     function step(k){
       const eta = +eIn.value;
@@ -876,14 +886,21 @@ const IRIS=[[5.1,3.5,1.4,0.2,0,-2.684,0.319],[4.9,3.0,1.4,0.2,0,-2.714,-0.177],[
       }
       draw();
     }
-    mIn.addEventListener('input', () => { m = +mIn.value; passi = 0; draw(); });
-    qIn.addEventListener('input', () => { q = +qIn.value; passi = 0; draw(); });
-    eIn.addEventListener('input', draw);
-    document.getElementById('rgStep').onclick = () => step(1);
-    document.getElementById('rgRun').onclick = () => step(100);
-    document.getElementById('rgBest').onclick = () => { m = mBest; q = qBest; passi = 0; draw(); };
+    if (mIn){
+      mIn.addEventListener('input', () => { m = +mIn.value; draw(); });
+      qIn.addEventListener('input', () => { q = +qIn.value; draw(); });
+    }
+    if (o.best) $(o.best).onclick = () => { m = mBest; q = qBest; draw(); };
+    if (eIn){
+      eIn.addEventListener('input', draw);
+      $(o.step).onclick = () => step(1);
+      $(o.run).onclick = () => step(100);
+      $(o.reset).onclick = () => { m = o.m0; q = o.q0; passi = 0; draw(); };
+    }
     draw();
-  })();
+  }
+  regWidget({canvas: 'regCanvas', info: 'rgInfo', m: 'rgM', q: 'rgQ', best: 'rgBest', m0: 0.2, q0: 0.5});
+  regWidget({canvas: 'reg2Canvas', info: 'rg2Info', eta: 'rg2Eta', step: 'rg2Step', run: 'rg2Run', reset: 'rg2Reset', m0: 0, q0: 0});
 
   // ---------- 7. metodo del gradiente in una variabile ----------
   (function(){
