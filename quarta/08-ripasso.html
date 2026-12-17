@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ripasso di Natale</title>
+  <!-- Tema comune a tutte le pagine del corso -->
+  <link rel="stylesheet" href="css/style.css">
+<style>
+  /* =========================================================
+     Stili specifici di QUESTA pagina (esercizi da completare).
+     Il tema comune è in css/style.css.
+     ========================================================= */
+  .skip{ position:absolute; left:-9999px; top:8px; z-index:70; background:var(--signal); color:#fff; padding:8px 14px; border-radius:6px; font-size:13px; }
+  .skip:focus{ left:12px; }
+  .hero .page-ref, .hero .tags{ align-self:flex-start; }
+  .grid2 > *{ min-width:0; }
+  .grid2.wide{ grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); }
+  @media (max-width:860px){ .grid2.wide{ grid-template-columns:1fr; } }
+  p.mw{ max-width:76ch; }
+
+  /* codice colorato in più rispetto a style.css */
+  .code-block .cm{ color:#94A3B8; font-style:italic; }
+
+  /* spazi vuoti da completare dentro il codice */
+  .code-block input.blank{ font-family:var(--font-mono); font-size:13px; line-height:1.3; color:#FDE68A; background:#1E293B; border:1px dashed #64748B; border-radius:4px; padding:1px 5px; margin:0 1px; outline:none; transition:border-color .15s, background .15s; }
+  .code-block input.blank:focus{ border-color:#93C5FD; border-style:solid; background:#24324A; }
+  .code-block input.blank.ok{ border:1px solid #22C55E; background:rgba(34,197,94,.16); color:#BBF7D0; }
+  .code-block input.blank.no{ border:1px solid #F87171; background:rgba(248,113,113,.16); color:#FECACA; }
+  .code-block input.blank.sol{ border:1px solid #A78BFA; background:rgba(167,139,250,.16); color:#DDD6FE; }
+
+  /* consegna dell'esercizio */
+  .task{ background:var(--panel); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); padding:18px 22px; margin-top:24px; max-width:88ch; }
+  .task h4{ margin:0 0 8px; font-family:var(--font-title); font-size:16px; }
+  .task ul{ margin:0; padding-left:20px; font-size:15px; }
+  .task li{ margin-bottom:5px; }
+
+  .ex-ctrl{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:16px; }
+  .ex-ctrl .score{ font-size:14px; font-weight:600; color:var(--text-dim); }
+  .ex-ctrl .score.all{ color:var(--ok); }
+
+  /* anteprima live */
+  .preview{ width:100%; height:420px; border:0; display:block; background:#fff; }
+  .browser .stage.frame{ padding:0; }
+
+  /* esercizio 3: righe cliccabili */
+  .code-lines .ln{ display:block; cursor:pointer; border-radius:4px; margin:0 -8px; padding:0 8px; transition:background .15s; }
+  .code-lines .ln:hover{ background:rgba(147,197,253,.12); }
+  .code-lines .ln.found{ background:rgba(34,197,94,.18); }
+  .code-lines .ln.miss{ background:rgba(248,113,113,.22); }
+  .code-lines .ln .n{ display:inline-block; width:2.2em; color:#475569; user-select:none; }
+  .found-list{ list-style:none; padding:0; margin:18px 0 0; max-width:88ch; }
+  .found-list li{ background:var(--panel); border:1px solid #BBF7D0; border-left:4px solid var(--ok); border-radius:0 10px 10px 0; padding:10px 14px; margin-bottom:8px; font-size:14.5px; }
+  .found-list li b{ font-family:var(--font-mono); font-size:12px; color:var(--ok); }
+  .found-list li code.fix{ display:block; margin-top:4px; white-space:pre-wrap; }
+  .pw{ display:inline-flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .pw input{ font-size:14px; padding:8px 10px; border:1px solid var(--line); border-radius:8px; width:190px; }
+  .pw-msg{ font-size:13px; color:var(--alert); }
+  .counter{ font-size:15px; font-weight:600; margin-top:16px; }
+
+  .snow{ font-size:22px; letter-spacing:6px; }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#es1">Vai al contenuto</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <details class="pagesel">
+      <summary title="Cambia pagina"><b>08</b> Ripasso</summary>
+      <nav class="pagesel-menu" aria-label="Pagine del corso">
+        <a href="01-web.html"><b>01</b>Internet e Web</a>
+        <a href="02-html.html"><b>02</b>HTML</a>
+        <a href="03-css.html"><b>03</b>CSS</a>
+        <a href="04-layout.html"><b>04</b>Esempi di layout</a>
+        <a href="05-form.html"><b>05</b>Form</a>
+        <a href="06-esercizi.html"><b>06</b>Esercizi</a>
+        <a href="07-prontuario.html"><b>07</b>Prontuario</a>
+        <a href="08-ripasso.html" class="current" aria-current="page"><b>08</b>Ripasso di Natale</a>
+        <a href="09-flask.html"><b>09</b>Flask</a>
+        <a href="index.html" class="to-index">← Tutte le pagine (indice)</a>
+      </nav>
+    </details>
+    <nav class="links" id="topLinks" aria-label="Sezioni">
+      <a href="#es1">1 · Il form del mercatino</a><a href="#es2">2 · La letterina</a><a href="#es3">3 · Caccia all'errore</a>
+    </nav>
+    <a class="back" href="index.html">← Indice</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="snow" aria-hidden="true">❄ 🎄 ❄</div>
+  <h1>Ripasso di Natale</h1>
+  <p class="page-ref hero-ref">Form, CSS e layout — tre esercizi da completare</p>
+  <p class="lede">Tre esercizi brevi per ripassare quello che abbiamo fatto prima delle vacanze. Nel codice ci sono degli <b>spazi vuoti</b>: scrivi tu che cosa manca, aiutandoti con le richieste e con il <a href="07-prontuario.html">prontuario</a>. L'anteprima mostra subito il risultato del tuo codice.</p>
+  <p class="lede">Quando hai finito premi <b>Controlla</b>: gli spazi giusti diventano verdi, quelli sbagliati rossi. La soluzione la vediamo insieme in classe, un esercizio alla volta: per vederla serve la password dell'insegnante.</p>
+  <div class="tags"><span>form</span><span>label · for · id</span><span>name</span><span>validazione</span><span>selettori</span><span>flex</span><span>:focus · :hover</span></div>
+</section>
+
+<!-- ESERCIZIO 1 -->
+<section id="es1">
+  <span class="sec-num">Esercizio 1 · Il form del mercatino</span>
+  <h2>Iscrizione al mercatino di Natale</h2>
+  <p class="lede">La scuola organizza un mercatino di Natale e serve un modulo per iscrivere i volontari. Completa l'HTML del form.</p>
+  <div class="task">
+    <h4>Che cosa deve fare il form</h4>
+    <ul>
+      <li>i dati vanno inviati all'indirizzo <code>/mercatino</code>, <b>senza</b> farli comparire nella barra degli indirizzi;</li>
+      <li>i dati personali stanno in un gruppo con il titolo «Chi sei»;</li>
+      <li>cliccando sull'etichetta «Nome e cognome» il cursore deve andare nel campo;</li>
+      <li>nome ed email sono obbligatori, e il browser deve controllare che l'email contenga la @;</li>
+      <li>i biglietti della lotteria sono un numero da 1 a 5;</li>
+      <li>anche il turno al banchetto è un gruppo, con il titolo «Turno al banchetto», e se ne può scegliere <b>uno solo</b>;</li>
+      <li>il dolce si sceglie da un menu a tendina, le note si scrivono su più righe;</li>
+      <li>il pulsante invia il modulo.</li>
+    </ul>
+  </div>
+
+  <div class="grid2 wide" style="margin-top:24px">
+    <div>
+      <div class="file-label">mercatino.html <em>completa gli spazi</em></div>
+      <pre class="code-block" id="ex1Code"></pre>
+      <div class="ex-ctrl">
+        <button class="btn primary" data-act="check">✓ Controlla</button>
+        <button class="btn" data-act="solve">Mostra soluzione</button>
+        <button class="btn" data-act="reset">Svuota</button>
+        <span class="score"></span>
+      </div>
+    </div>
+    <div>
+      <div class="file-label">Anteprima <em>prova a compilare e inviare il form</em></div>
+      <div class="browser"><div class="bar"><span class="dotb"></span><span class="dotb"></span><span class="dotb"></span><span class="addr"><span class="host">mercatino.html</span></span></div><div class="stage frame"><iframe class="preview" id="ex1Prev" title="Anteprima del form del mercatino" sandbox="allow-scripts allow-forms"></iframe></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ESERCIZIO 2 -->
+<section id="es2">
+  <span class="sec-num">Esercizio 2 · La letterina</span>
+  <h2>La letterina a Babbo Natale</h2>
+  <p class="lede">L'HTML della pagina è già pronto. Completa il CSS per ottenere l'aspetto descritto qui sotto: guarda bene se nell'HTML un nome è una <b>classe</b> o un <b>id</b>.</p>
+
+  <div class="grid2" style="margin-top:22px">
+    <div>
+      <div class="file-label">letterina.html <em>già pronto, non si tocca</em></div>
+      <pre class="code-block" id="ex2Html"></pre>
+    </div>
+    <div class="task" style="margin-top:0">
+      <h4>Che aspetto deve avere</h4>
+      <ul>
+        <li>la pagina non ha spazi vuoti attorno ai bordi della finestra;</li>
+        <li>la testata è una fascia rossa con il testo bianco <b>centrato</b>;</li>
+        <li>i tre doni stanno <b>affiancati</b> sulla stessa riga, centrati nella pagina;</li>
+        <li>ogni dono ha 15px di spazio <b>tra il bordo e il testo</b> e gli angoli arrotondati;</li>
+        <li>il dono preferito ha uno sfondo giallo chiaro;</li>
+        <li>il form è largo al massimo 400px ed è centrato;</li>
+        <li>ogni etichetta sta <b>sopra</b> il proprio campo;</li>
+        <li>il campo selezionato ha il bordo rosso, quello con un dato non valido il bordo arancione;</li>
+        <li>il pulsante diventa verde quando ci passi sopra con il mouse.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:24px">
+    <div>
+      <div class="file-label">css/style.css <em>completa gli spazi</em></div>
+      <pre class="code-block" id="ex2Code"></pre>
+      <div class="ex-ctrl">
+        <button class="btn primary" data-act="check">✓ Controlla</button>
+        <button class="btn" data-act="solve">Mostra soluzione</button>
+        <button class="btn" data-act="reset">Svuota</button>
+        <span class="score"></span>
+      </div>
+    </div>
+    <div>
+      <div class="file-label">Anteprima</div>
+      <div class="browser"><div class="bar"><span class="dotb"></span><span class="dotb"></span><span class="dotb"></span><span class="addr"><span class="host">letterina.html</span></span></div><div class="stage frame"><iframe class="preview" id="ex2Prev" title="Anteprima della letterina" sandbox="allow-scripts allow-forms" style="height:560px"></iframe></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ESERCIZIO 3 -->
+<section id="es3">
+  <span class="sec-num">Esercizio 3 · Caccia all'errore</span>
+  <h2>La tombolata di classe</h2>
+  <p class="lede">Questo modulo per iscriversi alla tombolata di classe ha <b>8 errori</b>: 5 nell'HTML e 3 nel CSS. Clicca sulle righe che secondo te sono sbagliate. Se la riga contiene un errore diventa verde e viene corretta, l'anteprima si aggiorna e sotto compare la spiegazione.</p>
+
+  <div class="grid2 wide" style="margin-top:22px">
+    <div>
+      <div class="file-label">tombola.html</div>
+      <pre class="code-block code-lines" id="ex3Html"></pre>
+      <div class="browser" style="margin-top:18px"><div class="bar"><span class="dotb"></span><span class="dotb"></span><span class="dotb"></span><span class="addr"><span class="host">tombola.html</span></span></div><div class="stage frame"><iframe class="preview" id="ex3Prev" title="Anteprima del modulo della tombolata" sandbox="allow-scripts allow-forms" style="height:470px"></iframe></div></div>
+      <p class="tip" style="margin-top:10px">L'anteprima usa il codice con le correzioni trovate finora. Prova a premere «Partecipa», a scegliere sia Sì sia No, a passare sul pulsante: dopo ogni errore trovato, guarda cosa cambia.</p>
+    </div>
+    <div>
+      <div class="file-label">css/style.css</div>
+      <pre class="code-block code-lines" id="ex3Css"></pre>
+      <div class="counter" id="ex3Count">Errori trovati: 0 su 8</div>
+      <div class="ex-ctrl">
+        <button class="btn" id="ex3All">Mostra tutti gli errori</button>
+        <button class="btn" id="ex3Reset">Ricomincia</button>
+      </div>
+    </div>
+  </div>
+  <ol class="found-list" id="ex3List"></ol>
+</section>
+
+<nav class="prevnext" aria-label="Pagina precedente e successiva"><a class="prev" href="07-prontuario.html"><span>← Pagina precedente</span><b>07 · Prontuario</b></a><a class="next" href="09-flask.html"><span>Pagina successiva →</span><b>09 · Flask</b></a></nav>
+
+<footer><a class="btn" href="index.html" style="margin-bottom:18px">← Torna all'indice</a><br>Buone vacanze! 🎄 · Materiale didattico basato su "Hashtag 2", Modulo B, Linguaggi per il web · Realizzato con l'assistenza di Claude (Anthropic)</footer>
+
+<script>
+(function(){
+  "use strict";
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  /* =========================================================
+     Colorazione del codice (HTML e CSS)
+     ========================================================= */
+  function hlTag(tag){
+    var m = /^(<\/?)([\w!-]+)([\s\S]*?)(\/?>)$/.exec(tag);
+    if(!m) return esc(tag);
+    var attrs = m[3].replace(/([\w-]+)(=)("[^"]*"|'[^']*')|([\w-]+)/g, function(all, n, eq, v, lone){
+      if(lone) return '\u0001at\u0002' + lone + '\u0003';
+      return '\u0001at\u0002' + n + '\u0003=\u0001vl\u0002' + v + '\u0003';
+    });
+    attrs = esc(attrs).replace(/\u0001(\w+)\u0002([\s\S]*?)\u0003/g, '<span class="$1">$2</span>');
+    return '<span class="tg">' + esc(m[1] + m[2]) + '</span>' + attrs + '<span class="tg">' + esc(m[4]) + '</span>';
+  }
+  function hlHtml(src){
+    var re = /(<!--[\s\S]*?-->)|(<\/?[\w!][^<>]*>)/g, out = '', last = 0, m;
+    while((m = re.exec(src))){
+      out += esc(src.slice(last, m.index));
+      out += m[1] ? '<span class="cm">' + esc(m[1]) + '</span>' : hlTag(m[2]);
+      last = re.lastIndex;
+    }
+    return out + esc(src.slice(last));
+  }
+  function hlCss(src){
+    var inRule = false;
+    return src.split('\n').map(function(line){
+      var m;
+      if(/^\s*\/\*.*\*\/\s*$/.test(line)) return '<span class="cm">' + esc(line) + '</span>';
+      if(!inRule && line.indexOf('{') >= 0){
+        var i = line.indexOf('{'), rest = line.slice(i + 1);
+        inRule = rest.indexOf('}') < 0;
+        return '<span class="sel">' + esc(line.slice(0, i)) + '</span>{' + esc(rest);
+      }
+      if(inRule && line.trim() === '}'){ inRule = false; return esc(line); }
+      if(inRule && (m = /^(\s*)([^:]+)(:)(.*)$/.exec(line))) return m[1] + '<span class="prop">' + esc(m[2]) + '</span>:<span class="val">' + esc(m[4]) + '</span>';
+      return esc(line);
+    }).join('\n');
+  }
+
+  /* =========================================================
+     Esercizi con spazi da completare.
+     Le risposte NON sono scritte nella pagina: per ogni spazio c'è solo
+     un'impronta (hash) per controllare, e le soluzioni sono cifrate.
+     Si vedono solo con la password dell'insegnante.
+     ========================================================= */
+  var SALT = 'ripasso-natale';
+  var HASHES = {"ex1":[["0ca93771b7f6cebf145632b2eb7553a59a8f8413a95135bc54d3ded8f0c42f1f"],["2c19cc7e6e3b469b776acbe2cad25f0cc3231a51205f996eb129e72cdfc298c5"],["453147a738d0d76bb4bc7bcc3e970c025c2cf5de763eb4b97ab2767b9206700b"],["3d759496b184f6f47b0a74e976912ed9954ef08e1dd5f37e04c07b8a79642545"],["876316c1ed74c55d808756eb5c7db94739c945eaa46bfed1daa7c74ea2b1ee00"],["ea6ec22878e87679bb5ede86a437b023162803c6974103d27c86f3d5ef69b6a3"],["2f263e6b2c1a030071df0bb20fa6f1c87b66a8461f38b1f8416a638a23cf8241"],["7ad20af50ea11a191b1bde57e229ed09783f0e73241a548ef6d8443ae8663e8f"],["0351be4dc4bcde18625da6b237fcaf34eee4a8247d2503b1b188989771568d47"],["718546954fe35ad7efdcbc86fb71787fca9b43ebd4d42e6cd320078ed360ce03"],["b300404006c13069e32f3ac4c71ec89e1b0727adcef6ad01cd531de1b9aa9390"],["ecebf444140a269de89d97e58ffe14f6c17b16a522892115353090bf713cd6b5"],["53bba052da105109e9933b7165d680b5445acdd51bb9b2e9b25ca100dd8191b3"],["78ef23bd51ac705bd096f07f234db21429512dce6961a92dcb4993174fe1ca55"],["ee1eb1fb0a1125c6cc0f41e9646f5b3e94ccb9d252c9163625ac35309073d951"],["3dd4146096902031ea1cee0c9e4c74ba86083131e6db40269b090ca30caa673d"],["ed47a8b1c3809fdd60996bd0065cbc800b5586bfaf5fa06dd958659632521c93"],["c3763a4cb485c3836bb160c29565b37404596a18725bdccf422955daf79ffcc6"],["c7f6d40f8df05f58ee8cbe72a667964dcb227788d2dc522173de9cea3cfb0d44"]],"ex2":[["c4256fb0955245e5fc4692b8984f337c60191c86ab7333b99857776353eea376","b127030f7d8fd2c9c550b838eab9cfd27ea699035a506a043971adc18d168c31"],["34bbddd9e980bc0b4620983013efd34f3c2fa0188fe4218d299b95d686062eb6"],["bdc2c90d1c2bb5af4b07c812d5e51e81d8dd3721dd36461267b5664474487e63"],["a58d455dc9274de172eb692a107e8976218366028e01d3f7eccefb067483ed96"],["7e7f49af4869f834217c1d843fc58fe35ddcd92ca4413b07fec95b8e867058bd"],["d771459b7334743d633442952fa787e007df0076d112eeffc132ba756575fc33"],["3a14ca850459773c01d911f8b40c8b4ff25d0c5de0e5e763830f701042b8c204"],["6778e3760d2370574386158f21ec517d668847af2d47e722832ea9ef8e871a1c"],["190614dd264329afe78c02648ad61a08cd93818d323b6eb2fa0f77e257b6882b"],["a596131602cb77bfdec97e4f380a0a19d0faad3be88e03ddb7eb82f7f016bac9"],["165ffa0f8ef08488e17da15d3d7b870844032c22d7c8176dc7686241c104340d"],["9c0c0372a6def4286dc2927996725809732cc36bc7bc6b89dec39a56597265ef"],["f3fb76c2071579b8fcc76073147d79fcb2b8b54638cd965631e4c7a12064cb96"],["0df2e8fa2078bcd3a24ba13712e61a404a914ca290a0853465126e1e5b8ae0dc","4d2ef0206a6cc9e0ec564173a4fdeee8ba289c95abf47acd467b0c78db43e68b"],["334a02845b43c982eace674dbda3213b2a798a46af0d814f3bbe52bf85296227"]]};
+  var CIPHER = {"salt":"AA+A/MJUZv2hKZXtMYCQEg==","iv":"vCpg/RNu+yorRSF2","iter":150000,"data":"d5wjvtRVH5IIRAWPOI1NxaVEgiEu3uvTCAXtai33+AoS5/kgHB66M0lB7tqJWCBaETKdKgDkXo7gOgbPL8hZr74Rj4wVFPj7WBvoILtHOr+MclCRqhleROJVheGmYK6MIQCprLCCFmn6zsK5WmbrpEB0eEAX+zJq/kZYOO20a21lQKguyWQvZMtOL95iD3ncfFn98G4iavTVVlSorBBhU9Y3Ys0HVbMF5v3nDdj+cgjKEFkN8Njnd1oM4sSJ3m8nPaL5UmL7ytnJPBJnnxPWP/rjfaApJR6KJj80kOKdSgzPQCseD98Fxm+dkL35HCiUxYTEV01eDKu5+VWT/ucg3M0FElOLgQmz+hPfQRuFSUz22NFQlNAJPem7vUkqrWc6t5UqM2pKDhmPn0vGMXYE/e1qFRgiAMP8FNgckZATDvqGJi0DhIowBkmiAtLxzSn0WExgEX2Eli4T5F0AJMVMRg=="};
+  function norm(v){
+    return String(v).trim().toLowerCase().replace(/\s+/g, ' ').replace(/^["']|["']$/g, '').replace(/\s*;$/, '').replace(/\s*:\s*/g, ':');
+  }
+  function hex(buf){ return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ('0' + b.toString(16)).slice(-2); }).join(''); }
+  function sha(text){ return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(hex); }
+  function b64(s){ var bin = atob(s), u = new Uint8Array(bin.length); for(var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+
+  /* sblocco con password: una volta sola per tutta la pagina */
+  var SOL = null, waiting = [];
+  function tryPassword(pw){
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']).then(function(base){
+      return crypto.subtle.deriveKey({ name:'PBKDF2', salt:b64(CIPHER.salt), iterations:CIPHER.iter, hash:'SHA-256' }, base, { name:'AES-GCM', length:256 }, false, ['decrypt']);
+    }).then(function(key){
+      return crypto.subtle.decrypt({ name:'AES-GCM', iv:b64(CIPHER.iv) }, key, b64(CIPHER.data));
+    }).then(function(buf){ return JSON.parse(new TextDecoder().decode(buf)); });
+  }
+  function unlock(ctrl){
+    if(SOL) return Promise.resolve(SOL);
+    return new Promise(function(resolve){
+      waiting.push(resolve);
+      var box = ctrl.querySelector('.pw');
+      if(!box){
+        box = document.createElement('span'); box.className = 'pw';
+        box.innerHTML = '<input type="password" placeholder="password insegnante" aria-label="Password insegnante"><button class="btn primary">Sblocca</button><span class="pw-msg"></span>';
+        ctrl.appendChild(box);
+        var inp = box.querySelector('input'), msg = box.querySelector('.pw-msg');
+        function go(){
+          msg.textContent = '…';
+          tryPassword(inp.value).then(function(sol){
+            SOL = sol;
+            Array.prototype.slice.call(document.querySelectorAll('.pw')).forEach(function(x){ x.remove(); });
+            var w = waiting; waiting = []; w.forEach(function(r){ r(SOL); });
+          }, function(){ msg.textContent = 'Password sbagliata'; inp.select(); });
+        }
+        box.querySelector('button').addEventListener('click', go);
+        inp.addEventListener('keydown', function(e){ if(e.key === 'Enter') go(); });
+      }
+      box.querySelector('input').focus();
+    });
+  }
+
+  function fillExercise(opt){
+    var widths = [];
+    var marked = opt.code.replace(/\[\[(\d+)\]\]/g, function(m, w){ widths.push(+w); return '\u0007' + String.fromCharCode(0xE000 + widths.length - 1) + '\u0007'; });
+    var html = (opt.lang === 'css' ? hlCss : hlHtml)(marked).replace(/\u0007([\uE000-\uF8FF])\u0007/g, function(m, c){ var i = c.charCodeAt(0) - 0xE000;
+      return '<input class="blank" data-i="' + i + '" size="' + Math.max(3, widths[i] + 1) + '" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="spazio ' + (i + 1) + '">';
+    });
+    var pre = $(opt.codeId); pre.innerHTML = html;
+    var inputs = Array.prototype.slice.call(pre.querySelectorAll('input.blank'));
+    var section = pre.closest('section'), score = section.querySelector('.score'), ctrl = section.querySelector('.ex-ctrl');
+    var hashes = HASHES[opt.ex];
+    function current(){
+      var k = 0;
+      return opt.code.replace(/\[\[(\d+)\]\]/g, function(){ return inputs[k++].value; });
+    }
+    function rightOnes(){
+      return Promise.all(inputs.map(function(inp, i){
+        return sha(SALT + '|' + opt.ex + '|' + i + '|' + norm(inp.value)).then(function(h){ return hashes[i].indexOf(h) >= 0; });
+      }));
+    }
+    var t = null;
+    function refresh(){ clearTimeout(t); t = setTimeout(function(){ $(opt.prevId).srcdoc = opt.preview(current()); }, 250); }
+    function clearMarks(){ inputs.forEach(function(inp){ inp.classList.remove('ok', 'no', 'sol'); }); score.textContent = ''; score.classList.remove('all'); }
+    inputs.forEach(function(inp, i){
+      inp.addEventListener('input', function(){ inp.classList.remove('ok', 'no', 'sol'); refresh(); });
+      inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); var n = inputs[i + 1]; if(n) n.focus(); } });
+    });
+    section.querySelector('[data-act=check]').addEventListener('click', function(){
+      rightOnes().then(function(ok){
+        var good = 0;
+        inputs.forEach(function(inp, i){ inp.classList.remove('sol'); inp.classList.toggle('ok', ok[i]); inp.classList.toggle('no', !ok[i]); if(ok[i]) good++; });
+        score.textContent = good + ' su ' + inputs.length + ' corretti' + (good === inputs.length ? ' · bravo!' : '');
+        score.classList.toggle('all', good === inputs.length);
+      });
+    });
+    section.querySelector('[data-act=solve]').addEventListener('click', function(){
+      unlock(ctrl).then(function(sol){ return rightOnes().then(function(ok){
+        inputs.forEach(function(inp, i){
+          if(ok[i]){ inp.classList.remove('no', 'sol'); inp.classList.add('ok'); }
+          else { inp.value = sol[opt.ex][i]; inp.classList.remove('ok', 'no'); inp.classList.add('sol'); }
+        });
+        score.textContent = 'In viola le risposte che mancavano'; score.classList.remove('all');
+        refresh();
+      }); });
+    });
+    section.querySelector('[data-act=reset]').addEventListener('click', function(){ inputs.forEach(function(inp){ inp.value = ''; }); clearMarks(); refresh(); });
+    refresh();
+  }
+
+  /* script inserito nelle anteprime: al posto di inviare davvero il form, mostra che cosa partirebbe */
+  var SUBMIT_SCRIPT = '<script>document.addEventListener("submit",function(e){e.preventDefault();var f=e.target,d=new FormData(f),r=[];d.forEach(function(v,k){r.push(k+"="+v)});var b=document.getElementById("__out");if(!b){b=document.createElement("div");b.id="__out";document.body.appendChild(b)}b.style.cssText="margin:14px;padding:10px 12px;border-radius:8px;background:#ECFDF5;border:1px solid #86EFAC;font:13px/1.5 monospace;color:#14532D;white-space:pre-wrap;overflow-wrap:anywhere";b.textContent="Il form è valido! Partirebbe questa richiesta:\\n"+f.method.toUpperCase()+" "+(f.getAttribute("action")||"(nessun action)")+"\\n"+(r.length?r.join("&"):"(nessun dato: mancano i name?)");window.scrollTo(0,document.body.scrollHeight);});<\/script>';
+
+  /* ---------- Esercizio 1 ---------- */
+  fillExercise({
+    ex:'ex1', codeId:'ex1Code', prevId:'ex1Prev', lang:'html',
+    code:
+    "<form action=\"[[10]]\" method=\"[[4]]\">\n  <fieldset>\n    <[[6]]>Chi sei</[[6]]>\n    <label [[3]]=\"nome\">Nome e cognome</label>\n    <input type=\"text\" id=\"[[4]]\" name=\"nome\" [[8]]>\n    <label for=\"email\">Email</label>\n    <input type=\"[[5]]\" id=\"email\" name=\"email\" required>\n  </fieldset>\n\n  <label for=\"biglietti\">Biglietti della lotteria</label>\n  <input type=\"[[6]]\" id=\"biglietti\" name=\"biglietti\" [[3]]=\"1\" max=\"5\">\n\n  <fieldset>\n    <[[6]]>Turno al banchetto</[[6]]>\n    <input type=\"radio\" id=\"mattina\" name=\"[[5]]\" value=\"mattina\">\n    <label for=\"mattina\">Mattina</label>\n    <input type=\"radio\" id=\"pomeriggio\" name=\"[[5]]\" value=\"pomeriggio\">\n    <label for=\"pomeriggio\">Pomeriggio</label>\n  </fieldset>\n\n  <label for=\"dolce\">Che cosa porti</label>\n  <[[6]] id=\"dolce\" name=\"dolce\">\n    <option value=\"pandoro\">Pandoro</option>\n    <option value=\"panettone\">Panettone</option>\n    <option value=\"biscotti\">Biscotti</option>\n  </[[6]]>\n\n  <label for=\"note\">Note</label>\n  <[[8]] id=\"note\" name=\"note\" maxlength=\"100\"></[[8]]>\n\n  <button type=\"[[6]]\">Iscriviti</button>\n</form>",
+    preview:function(code){
+      return '<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><style>body{font-family:Arial,sans-serif;font-size:14px;margin:14px;color:#222}label{display:block;margin-top:8px}input[type=radio]+label{display:inline;margin:0 10px 0 2px}p{margin:12px 0 4px}fieldset{border:1px solid #ccc;border-radius:6px;margin-top:12px}button{margin-top:12px}input:focus,select:focus,textarea:focus{outline:2px solid #2563EB}</style></head><body>' + code + SUBMIT_SCRIPT + '</body></html>';
+    }
+  });
+
+  /* ---------- Esercizio 2 ---------- */
+  var LETTER_HTML =
+'<div id="testata">\n' +
+'  <h1>Caro Babbo Natale</h1>\n' +
+'</div>\n\n' +
+'<div class="regali">\n' +
+'  <div class="dono">🎮 Un videogioco</div>\n' +
+'  <div class="dono">📚 Un libro</div>\n' +
+'  <div class="dono" id="preferito">🎿 La neve!</div>\n' +
+'</div>\n\n' +
+'<form class="letterina">\n' +
+'  <label for="nome">Il tuo nome</label>\n' +
+'  <input type="text" id="nome" name="nome" required minlength="2">\n' +
+'  <label for="msg">Il tuo messaggio</label>\n' +
+'  <textarea id="msg" name="msg"></textarea>\n' +
+'  <button type="submit">Spedisci al Polo Nord</button>\n' +
+'</form>';
+  $('ex2Html').innerHTML = hlHtml(LETTER_HTML);
+  fillExercise({
+    ex:'ex2', codeId:'ex2Code', prevId:'ex2Prev', lang:'css',
+    code:
+    "body {\n  margin: [[3]];\n  font-family: Arial, sans-serif;\n  background-color: #FFF8F0;\n}\n[[8]] {\n  background-color: #B91C1C;\n  color: white;\n  [[10]]: center;\n  padding: 20px;\n}\n[[7]] {\n  display: [[4]];\n  justify-content: [[6]];\n}\n.dono {\n  width: 25%;\n  [[7]]: 15px;\n  margin: 10px;\n  border: 2px solid #15803D;\n  [[13]]: 10px;\n}\n[[10]] {\n  background-color: #FEF3C7;\n}\n.letterina {\n  [[9]]: 400px;\n  margin: 0 [[4]];\n}\nlabel {\n  display: [[5]];\n  margin-top: 10px;\n}\ninput:[[5]] {\n  border-color: #B91C1C;\n  outline: none;\n}\ninput:[[12]] {\n  border-color: orange;\n}\nbutton:[[5]] {\n  background-color: #15803D;\n  color: white;\n}",
+    preview:function(css){
+      return '<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><style>' + css.replace(/<\//g, '') + '</style></head><body>' + LETTER_HTML + SUBMIT_SCRIPT + '</body></html>';
+    }
+  });
+
+  /* =========================================================
+     Esercizio 3 · Caccia all'errore
+     ========================================================= */
+  var H3 = [
+    '<form class="tabellone" action="/tombola" method="pots">',
+    '  <label for="soprannome">Soprannome</label>',
+    '  <input type="text" id="nick" name="soprannome" required>',
+    '  <label for="cartelle">Quante cartelle?</label>',
+    '  <input type="number" id="cartelle" name="cartelle" max="3" requird>',
+    '  <p>Porti la merenda?</p>',
+    '  <input type="radio" id="si" name="merenda1" value="si">',
+    '  <label for="si">Sì</label>',
+    '  <input type="radio" id="no" name="merenda2" value="no">',
+    '  <label for="no">No</label>',
+    '  <input type="checkbox" id="regole" value="ok">',
+    '  <label for="regole">Ho letto le regole</label>',
+    '  <button type="submit">Partecipa</button>',
+    '</form>'
+  ];
+  var C3 = [
+    '#tabellone {',
+    '  max-width: 400px;',
+    '  margin: 0 auto;',
+    '}',
+    'label {',
+    '  display: block',
+    '  margin-top: 10px;',
+    '}',
+    'button hover {',
+    '  background-color: #B91C1C;',
+    '}'
+  ];
+  var ERR = [
+    { f:'h', lines:[0], set:{0:'<form class="tabellone" action="/tombola" method="post">'}, fix:'<form class="tabellone" action="/tombola" method="post">', expl:'«pots» non esiste: i valori di method sono get oppure post.' },
+    { f:'h', lines:[2], set:{2:'  <input type="text" id="soprannome" name="soprannome" required>'}, fix:'<input type="text" id="soprannome" name="soprannome" required>', expl:'Il for dell\'etichetta («soprannome») deve essere uguale all\'id del campo, che invece è «nick».' },
+    { f:'h', lines:[4], set:{4:'  <input type="number" id="cartelle" name="cartelle" max="3" required>'}, fix:'<input type="number" id="cartelle" name="cartelle" max="3" required>', expl:'L\'attributo si scrive required: scritto male, il browser lo ignora e il campo non è obbligatorio.' },
+    { f:'h', lines:[6, 8], set:{6:'  <input type="radio" id="si" name="merenda" value="si">', 8:'  <input type="radio" id="no" name="merenda" value="no">'}, fix:'name="merenda" in tutti e due i radio', expl:'I radio dello stesso gruppo devono avere lo stesso name: con name diversi si possono scegliere sia Sì sia No.' },
+    { f:'h', lines:[10], set:{10:'  <input type="checkbox" id="regole" name="regole" value="ok">'}, fix:'<input type="checkbox" id="regole" name="regole" value="ok">', expl:'Manca name: senza name il dato non viene inviato al server.' },
+    { f:'c', lines:[0], set:{0:'.tabellone {'}, fix:'.tabellone {', expl:'Nell\'HTML tabellone è una classe (class="tabellone"), quindi il selettore vuole il punto, non il cancelletto.' },
+    { f:'c', lines:[5], set:{5:'  display: block;'}, fix:'  display: block;', expl:'Manca il punto e virgola: anche la riga successiva (margin-top) viene ignorata.' },
+    { f:'c', lines:[8], set:{8:'button:hover {'}, fix:'button:hover {', expl:'La pseudo-classe si scrive attaccata al selettore, con i due punti: button:hover.' }
+  ];
+  var found = [];
+  function lineHtml(code, hl, f){
+    var parts = hl(code.join('\n')).split('\n');
+    return parts.map(function(h, i){ return '<span class="ln" data-f="' + f + '" data-l="' + i + '"><span class="n">' + (i + 1) + '</span>' + h + '</span>'; }).join('');
+  }
+  function errAt(f, l){ for(var k = 0; k < ERR.length; k++){ if(ERR[k].f === f && ERR[k].lines.indexOf(l) >= 0) return k; } return -1; }
+  function render3(){
+    var h = H3.slice(), c = C3.slice();
+    found.forEach(function(k){ var e = ERR[k], arr = e.f === 'h' ? h : c; Object.keys(e.set).forEach(function(l){ arr[+l] = e.set[l]; }); });
+    $('ex3Html').innerHTML = lineHtml(h, hlHtml, 'h');
+    $('ex3Css').innerHTML = lineHtml(c, hlCss, 'c');
+    Array.prototype.slice.call(document.querySelectorAll('.code-lines .ln')).forEach(function(el){
+      var k = errAt(el.getAttribute('data-f'), +el.getAttribute('data-l'));
+      el.classList.toggle('found', k >= 0 && found.indexOf(k) >= 0);
+    });
+    $('ex3Prev').srcdoc = '<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><style>body{font-family:Arial,sans-serif;font-size:14px;margin:14px;color:#222}form{background:#FEF2F2;border:2px dashed #FCA5A5;border-radius:10px;padding:12px 16px}p{margin:12px 0 4px}button{margin-top:14px;background:#15803D;color:white;border:0;border-radius:6px;padding:8px 16px;font-size:14px;cursor:pointer}input[type=text],input[type=number]{padding:4px}' + c.join('\n').replace(/<\//g, '') + '</style></head><body>' + h.join('\n') + SUBMIT_SCRIPT + '</body></html>';
+    $('ex3Count').textContent = 'Errori trovati: ' + found.length + ' su ' + ERR.length + (found.length === ERR.length ? ' · complimenti! 🎄' : '');
+    $('ex3List').innerHTML = found.slice().sort(function(a, b){ return a - b; }).map(function(k){
+      var e = ERR[k];
+      return '<li><b>' + (e.f === 'h' ? 'HTML' : 'CSS') + ' · riga ' + e.lines.map(function(x){ return x + 1; }).join(' e ') + '</b><br>' + esc(e.expl) + '<code class="fix">' + esc(e.fix) + '</code></li>';
+    }).join('');
+  }
+  ['ex3Html', 'ex3Css'].forEach(function(id){
+    $(id).addEventListener('click', function(ev){
+      var el = ev.target.closest('.ln'); if(!el) return;
+      var k = errAt(el.getAttribute('data-f'), +el.getAttribute('data-l'));
+      if(k < 0){ el.classList.add('miss'); setTimeout(function(){ el.classList.remove('miss'); }, 600); return; }
+      if(found.indexOf(k) < 0) found.push(k);
+      render3();
+    });
+  });
+  $('ex3All').addEventListener('click', function(){ unlock($('ex3All').parentNode).then(function(){ found = ERR.map(function(e, k){ return k; }); render3(); }); });
+  $('ex3Reset').addEventListener('click', function(){ found = []; render3(); });
+  render3();
+})();
+</script>
+
+<script>
+/* barra in alto: evidenzia la sezione visibile */
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('#topLinks a'));
+  if(!('IntersectionObserver' in window) || !links.length) return;
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  var obs = new IntersectionObserver(function(entries){
+    var best=null, r=0;
+    entries.forEach(function(e){ if(e.isIntersecting && e.intersectionRatio>r){ r=e.intersectionRatio; best=e.target; } });
+    if(!best) return;
+    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href')==='#'+best.id); });
+  }, {threshold:[0.2,0.4,0.6,0.8], rootMargin:'-10% 0px -10% 0px'});
+  secs.forEach(function(s){ obs.observe(s); });
+})();
+/* menu delle pagine: si chiude cliccando fuori o con Esc */
+(function(){
+  var d = document.querySelector('.pagesel'); if(!d) return;
+  document.addEventListener('click', function(e){ if(d.open && !d.contains(e.target)) d.open = false; });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && d.open){ d.open = false; d.querySelector('summary').focus(); } });
+})();
+</script>
+</body>
+</html>
